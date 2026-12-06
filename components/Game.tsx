@@ -1,0 +1,549 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { initGame } from "@/src/initGame";
+import { useTranslations } from "next-intl";
+import type { GameResult } from "@/src/game/game";
+import {
+  RankingApiError,
+  canEnterRanking,
+  issueGameSession,
+  submitScore,
+} from "@/src/rankingApi";
+
+const NICKNAME_MIN_LENGTH = 2;
+const NICKNAME_MAX_LENGTH = 16;
+
+export default function Game() {
+const [gameStarted, setGameStarted] = useState(false);
+const [isPortrait, setIsPortrait] = useState(false);
+const [gameOver, setGameOver] = useState(false);
+const [stageClear, setStageClear] = useState(false);
+const [stageMessage, setStageMessage] = useState("");
+const [rankingModal, setRankingModal] =
+  useState(false);
+
+const [rankingData, setRankingData] =
+  useState<GameResult | null>(null);
+const [submitting, setSubmitting] =
+  useState(false);
+const sessionTokenRef = useRef<string | null>(null);
+const sessionPromiseRef =
+  useRef<Promise<string | null> | null>(null);
+
+const [nickname, setNickname] =
+  useState("");
+const [gameClear, setGameClear] = useState(false);
+const canvasRef = useRef<HTMLCanvasElement>(null);
+const gameRef = useRef<any>(null);
+const [paused, setPaused] = useState(false);
+const t = useTranslations("Game");
+const homeT = useTranslations("Home");
+const rankingsT = useTranslations("Rankings");
+
+function getCurrentTheme(): "light" | "dark" {
+  return document.documentElement.classList.contains("dark")
+    ? "dark"
+    : "light";
+}
+
+async function startGameSession() {
+  sessionTokenRef.current = null;
+
+  const pending = issueGameSession()
+    .then((session) => {
+      sessionTokenRef.current = session.access_token;
+      return session.access_token;
+    })
+    .catch((err) => {
+      console.error("failed to issue game session", err);
+      return null;
+    });
+
+  sessionPromiseRef.current = pending;
+
+  return pending;
+}
+
+async function checkRanking(result: GameResult) {
+  try {
+    const token =
+      sessionTokenRef.current ??
+      (await sessionPromiseRef.current);
+
+    // 세션이 없으면 점수를 등록할 수 없음
+    if (!token) {
+      return;
+    }
+
+    if (await canEnterRanking(result.score)) {
+      setRankingModal(true);
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function submitRanking() {
+  if (!rankingData || submitting) {
+    return;
+  }
+
+  const token = sessionTokenRef.current;
+
+  if (!token) {
+    alert(rankingsT("submitFailed"));
+    setRankingModal(false);
+    return;
+  }
+
+  const nicknameToSend =
+    nickname.trim() || t("anonymous");
+
+  // 랭킹 API 규칙: 별명 2~16자
+  if (
+    nicknameToSend.length < NICKNAME_MIN_LENGTH ||
+    nicknameToSend.length > NICKNAME_MAX_LENGTH
+  ) {
+    alert(
+      rankingsT("nicknameLength", {
+        min: NICKNAME_MIN_LENGTH,
+        max: NICKNAME_MAX_LENGTH,
+      })
+    );
+    return;
+  }
+
+  setSubmitting(true);
+
+  try {
+    await submitScore(token, {
+      nickname: nicknameToSend,
+      score: Math.round(rankingData.score),
+      duration_ms: Math.max(
+        1,
+        Math.round(rankingData.playTime * 1000)
+      ),
+      stage: rankingData.stage,
+      stats: {
+        total_packages: rankingData.totalPackages,
+        correct_packages: rankingData.correctPackages,
+        wrong_packages: rankingData.wrongPackages,
+      },
+    });
+
+    // 세션은 1회용
+    sessionTokenRef.current = null;
+    setRankingModal(false);
+  } catch (err) {
+    console.error(err);
+
+    alert(rankingsT("submitFailed"));
+
+    if (
+      err instanceof RankingApiError &&
+      (err.status === 401 || err.status === 409)
+    ) {
+      // 재시도해도 성공할 수 없는 경우
+      sessionTokenRef.current = null;
+      setRankingModal(false);
+    }
+  } finally {
+    setSubmitting(false);
+  }
+}
+
+
+useEffect(() => {
+  const observer = new MutationObserver(() => {
+    console.log("테마 변경:", getCurrentTheme());
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class", "data-theme"],
+  });
+
+  return () => observer.disconnect();
+}, []);
+
+useEffect(() => {
+  const handleVisibility = () => {
+    if (document.hidden) {
+      gameRef.current?.pause();
+    }
+  };
+
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibility
+  );
+
+  return () => {
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibility
+    );
+  };
+}, []);
+
+useEffect(() => {
+  const update = () => {
+    setIsPortrait(window.innerHeight > window.innerWidth);
+  };
+
+  update();
+
+  window.addEventListener("resize", update);
+
+  return () => window.removeEventListener("resize", update);
+}, []);
+
+useEffect(() => {
+  if (!gameStarted) return;
+
+  const canvas = canvasRef.current;
+  if (!canvas) return;
+
+// 게임마다 랭킹 API 세션 발급 (점수 등록 시 토큰 사용)
+startGameSession();
+
+console.log("Initializing game...");
+console.log("Current theme:", getCurrentTheme());
+
+gameRef.current = initGame(
+  canvas,
+
+  // 게임 오버
+  (result) => {
+    setRankingData(result);
+    setGameOver(true);
+
+    checkRanking(result);
+  },
+
+  // 게임 클리어
+  (result) => {
+    setRankingData(result);
+    setGameClear(true);
+
+    checkRanking(result);
+  },
+
+  // 스테이지 클리어
+  (message: string) => {
+    setStageMessage(message);
+    setStageClear(true);
+  },
+
+  setPaused,
+
+  t,
+  getCurrentTheme
+);
+
+  return () => {
+    gameRef.current?.destroy();
+  };
+}, [gameStarted]);
+
+
+if (gameStarted && isPortrait) {
+  return (
+    <div className="flex h-[600px] max-w-[1200px] items-center justify-center">
+      <div className="space-y-6 text-center">
+        <div className="text-6xl">📱</div>
+
+        <h2 className="text-2xl font-bold">
+          {homeT("rotateToPlay")}
+        </h2>
+      </div>
+    </div>
+  );
+}
+
+
+
+if (!gameStarted) {
+  return (
+    <div className="flex h-[600px] max-w-[1200px] items-center justify-center">
+      {isPortrait ? (
+        <div className="text-center space-y-6">
+          <div className="text-6xl">📱</div>
+
+          <h2 className="text-2xl font-bold">
+            {homeT("rotateToPlay")}
+          </h2>
+        </div>
+      ) : (
+        <div className="text-center space-y-6">
+          <h1 className="text-5xl font-bold">
+            {homeT("title")}
+          </h1>
+
+          <button
+            onClick={() => setGameStarted(true)}
+            className="
+              rounded-xl
+              bg-sky-600
+              px-8
+              py-4
+              text-xl
+              text-white
+              hover:bg-sky-700
+              transition
+            "
+          >
+            ▶ {homeT("play")}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
+
+return (
+
+  <div
+    className="
+      relative
+      w-full
+      max-w-[1200px]
+      mx-auto
+      rounded-xl
+      overflow-hidden
+      shadow-2xl
+      bg-white dark:bg-black
+      select-none
+      touch-none
+      [-webkit-touch-callout:none]
+      [-webkit-user-select:none]
+    "
+  >
+<canvas
+  ref={canvasRef}
+  width={1160}
+  height={400}
+  className="
+    touch-none
+    block
+    w-full
+    h-auto
+  "
+/>
+
+
+{rankingModal && rankingData && (
+  <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center">
+    <div className="rounded-2xl bg-white p-8 text-black w-[360px]">
+
+      <h2 className="mb-4 text-2xl font-bold">
+        🏆 TOP 100
+      </h2>
+
+      <p>{rankingsT("performance")}: {rankingData.score}</p>
+
+      <p>{rankingsT("line")}: {rankingData.stage}</p>
+
+      <p>{rankingsT("accuracy")}: {rankingData.accuracy}%</p>
+
+      <input
+        className="mt-4 w-full border p-2"
+        maxLength={NICKNAME_MAX_LENGTH}
+        value={nickname}
+        placeholder={t("anonymous")}
+        onChange={(e) =>
+          setNickname(e.target.value)
+        }
+      />
+
+      <button
+        className="mt-4 w-full rounded bg-blue-600 p-2 text-white"
+        onClick={submitRanking}
+        disabled={submitting}
+      >
+        {rankingsT("submit")}
+      </button>
+    </div>
+  </div>
+)}
+
+{gameClear && (
+  <div
+    className="
+      absolute inset-0
+      flex items-center justify-center
+      bg-black/60
+      z-10
+    "
+  >
+    <div className="text-center space-y-6">
+      <h1 className="text-5xl font-bold text-green-400">
+        {t("gameClear")}
+      </h1>
+
+      <p className="text-xl text-white">
+        {t("allStagesCleared")}
+      </p>
+
+      <button
+        onClick={() => {
+          setGameClear(false);
+          setGameStarted(false);
+
+          requestAnimationFrame(() => {
+            setGameStarted(true);
+          });
+        }}
+        className="
+          rounded-xl
+          bg-sky-600
+          px-8
+          py-4
+          text-xl
+          text-white
+          hover:bg-sky-700
+          transition
+        "
+      >
+        ▶ {t("restart")}
+      </button>
+    </div>
+  </div>
+)}
+
+{paused && !gameOver && !gameClear && (
+<div
+  className="
+    absolute inset-0
+    z-30
+    flex cursor-pointer items-center justify-center
+    bg-black/45
+    backdrop-blur-[2px]
+    select-none
+  "
+  onClick={() => {
+    gameRef.current?.resume();
+    setPaused(false);
+  }}
+>
+<div className="text-center group">
+  <div
+    className="
+      text-7xl
+      text-white
+
+      transition-all
+      duration-150
+
+      group-hover:text-yellow-300
+      group-hover:scale-110
+
+      drop-shadow-[0_0_10px_rgba(0,0,0,0.9)]
+    "
+  >
+    ▶
+  </div>
+
+  <p
+    className="
+      mt-4
+      text-xl
+      font-semibold
+      text-white
+      transition-colors
+      duration-150
+      group-hover:text-yellow-300
+    "
+  >
+    {t("resume")}
+  </p>
+
+  <p className="mt-2 text-sm text-gray-300">
+    {t("clickAnywhereToResume")}
+  </p>
+</div>
+</div>
+)}
+
+{stageClear && (
+  <div
+    className="
+      absolute inset-0
+      flex items-center justify-center
+      bg-black/60
+      z-10
+    "
+  >
+    <div className="text-center space-y-6">
+      <h1 className="text-5xl font-bold text-green-400">
+        {stageMessage}
+      </h1>
+
+      <button
+        onClick={() => {
+          setStageClear(false);
+          gameRef.current?.nextStage();
+        }}
+        className="
+          rounded-xl
+          bg-sky-600
+          px-8
+          py-4
+          text-xl
+          text-white
+          hover:bg-sky-700
+          transition
+        "
+      >
+        ▶ {t("nextStage")}
+      </button>
+    </div>
+  </div>
+)}
+
+    {gameOver && (
+      <div
+        className="
+          absolute inset-0
+          flex items-center justify-center
+          bg-black/60
+          z-10
+        "
+      >
+        <div className="text-center space-y-6">
+          <h1 className="text-5xl font-bold text-red-500">
+             {t("gameOver")}
+          </h1>
+
+          <button
+            onClick={() => {
+              setGameOver(false);
+              setGameStarted(false);
+
+              requestAnimationFrame(() => {
+                setGameStarted(true);
+              });
+            }}
+            className="
+              rounded-xl
+              bg-sky-600
+              px-8
+              py-4
+              text-xl
+              text-white
+              hover:bg-sky-700
+              transition
+            "
+          >
+            ▶ {t("restart")}
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+);
+}
