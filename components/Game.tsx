@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { initGame } from "@/src/initGame";
 import { useTranslations } from "next-intl";
 import type { GameResult } from "@/src/game/game";
+import { STAGES } from "@/src/game/stages";
 import {
   RankingApiError,
   canEnterRanking,
@@ -16,6 +17,8 @@ const NICKNAME_MAX_LENGTH = 16;
 
 export default function Game() {
 const [gameStarted, setGameStarted] = useState(false);
+// 시작 라인 (0-based, 기본 라인 1)
+const [startStage, setStartStage] = useState(0);
 const [isPortrait, setIsPortrait] = useState(false);
 const [gameOver, setGameOver] = useState(false);
 const [stageClear, setStageClear] = useState(false);
@@ -239,7 +242,8 @@ gameRef.current = initGame(
   setPaused,
 
   t,
-  getCurrentTheme
+  getCurrentTheme,
+  startStage
 );
 
   return () => {
@@ -280,6 +284,48 @@ if (!gameStarted) {
           <h1 className="text-5xl font-bold">
             {homeT("title")}
           </h1>
+
+          <div className="space-y-3">
+            <p className="text-lg font-semibold">
+              {t("line")}
+            </p>
+
+            <div
+              role="radiogroup"
+              aria-label={t("line")}
+              className="flex flex-wrap justify-center gap-2"
+            >
+              {STAGES.map((_, index) => {
+                const selected = startStage === index;
+
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setStartStage(index)}
+                    className={`
+                      h-12
+                      w-12
+                      rounded-lg
+                      border-2
+                      text-lg
+                      font-bold
+                      transition
+                      ${
+                        selected
+                          ? "border-sky-600 bg-sky-600 text-white"
+                          : "border-gray-300 hover:border-sky-500 dark:border-gray-600"
+                      }
+                    `}
+                  >
+                    {index + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <button
             onClick={() => setGameStarted(true)}

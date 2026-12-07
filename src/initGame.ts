@@ -111,7 +111,9 @@ export function initGame(
 
   ) => string,
 
-  getTheme: () => "light" | "dark"
+  getTheme: () => "light" | "dark",
+
+  startStage = 0
 
 ) {
 
@@ -195,6 +197,41 @@ export function initGame(
 
 
 
+  /*
+   * 왼쪽 HUD 가 차지하는 최대 오른쪽 끝 x.
+   * drawHud 와 같은 글꼴로, 가장 긴 경우(마지막 라인, 큰 점수)를 잰다.
+   * RT 가 이 영역을 가리지 않도록 배치하는 데 쓴다.
+   */
+  function measureHudRight() {
+    ctx.save();
+
+    ctx.font = "24px Arial";
+
+    const prefixWidth = ctx.measureText(
+      `${t("line")} ${STAGES.length} / ${t("performance")}: `
+    ).width;
+
+    const timeWidth =
+      ctx.measureText(t("untilLeaving")).width +
+      ctx.measureText("0:00").width;
+
+    ctx.font = "bold 26px Arial";
+
+    // 점수 바운스(최대 약 1.36배) 여유 포함
+    const scoreWidth =
+      ctx.measureText("999999").width * 1.36;
+
+    ctx.restore();
+
+    return 20 + Math.max(
+      prefixWidth + scoreWidth,
+      // 퇴근까지 + 시간 + 일시정지 버튼
+      timeWidth + 20 + pauseButton.w
+    );
+  }
+
+
+
   const runtime = {
 
     state,
@@ -233,23 +270,21 @@ export function initGame(
 
     t,
 
+    hudRight: measureHudRight(),
+
   };
 
 
 
   /*
-
-   * 최초 스테이지
-
+   * 최초 스테이지 (선택한 라인, 범위 밖이면 보정)
    */
-
-  changeStage(
-
-    runtime,
-
-    0
-
+  const initialStage = Math.min(
+    Math.max(0, Math.floor(startStage) || 0),
+    STAGES.length - 1
   );
+
+  changeStage(runtime, initialStage);
 
 
 

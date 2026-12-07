@@ -342,3 +342,36 @@ describe("랭킹 입력", () => {
     );
   });
 });
+
+describe("시작 라인 선택", () => {
+  it("기본값은 라인 1 이다", async () => {
+    mockApi();
+    await startGame();
+
+    const args = initGameMock.mock.calls[0];
+    expect(args[args.length - 1]).toBe(0);
+  });
+
+  it("선택한 라인으로 게임을 시작한다", async () => {
+    mockApi();
+    const user = userEvent.setup();
+    render(<Game />);
+
+    expect(screen.getByRole("radio", { name: "1" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+
+    await user.click(screen.getByRole("radio", { name: "3" }));
+    expect(screen.getByRole("radio", { name: "3" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+
+    await user.click(screen.getByRole("button", { name: /Home\.play/ }));
+    await waitFor(() => expect(initGameMock).toHaveBeenCalled());
+
+    const args = initGameMock.mock.calls[0];
+    expect(args[args.length - 1]).toBe(2);
+  });
+});

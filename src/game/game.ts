@@ -47,6 +47,9 @@ export type GameRuntime = {
   callbacks: GameCallbacks;
 
   t: (key: string) => string;
+
+  /* 왼쪽 HUD 가 차지하는 오른쪽 끝 x (RT 배치 시 피해 감) */
+  hudRight?: number;
 };
 
 export function getAccuracy(
@@ -117,6 +120,7 @@ export function changeStage(
     beltEndX,
     width,
     t,
+    hudRight,
   } = runtime;
 
   const stage =
@@ -144,7 +148,8 @@ export function changeStage(
     state,
     width,
     beltEndX,
-    t
+    t,
+    hudRight
   );
 
   state.stackedItems.length = 0;
