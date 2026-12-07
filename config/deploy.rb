@@ -2,7 +2,7 @@
 lock "~> 3.20.1"
 
 set :application, "sorter"
-set :repo_url, "git@github.com:jedaeroweb/parcel_sorter.git"
+set :repo_url, "git@github.com:jedaeroweb/parcel_sorter_web.git"
 
 # Default branch is :master
 set :branch, "main"
