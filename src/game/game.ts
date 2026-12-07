@@ -75,7 +75,8 @@ export function getTotalPlayTime(
 ) {
   return STAGES
     .slice(
-      0,
+      // 시작한 라인부터 실제로 플레이한 라인만
+      state.startStage,
       state.currentStage + 1
     )
     .reduce(

@@ -284,6 +284,8 @@ export function initGame(
     STAGES.length - 1
   );
 
+  state.startStage = initialStage;
+
   changeStage(runtime, initialStage);
 
 

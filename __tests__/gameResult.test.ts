@@ -22,6 +22,17 @@ describe("getGameResult", () => {
     });
   });
 
+  it("중간 라인에서 시작하면 플레이한 라인 시간만 더한다", () => {
+    const state = createGameState();
+    state.startStage = 2; // 라인 3 에서 시작
+    state.currentStage = 3; // 라인 4 진행 중
+    state.remainTime = 50;
+
+    expect(getGameResult(state).playTime).toBe(
+      STAGES[2].time + STAGES[3].time - 50
+    );
+  });
+
   it("처리한 택배가 없으면 정확도는 100 이고 통계는 0 이다", () => {
     const state = createGameState();
 
