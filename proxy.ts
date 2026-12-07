@@ -1,18 +1,8 @@
-import createMiddleware from 'next-intl/middleware';
+import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
 
-export default createMiddleware({
-
-    locales: ['ko', 'en', 'ja', 'zh', 'fr', 'es', 'de', 'pt', 'ru'],
-    defaultLocale: 'ko',
-    localeCookie: {
-    name: 'locale'
-  }
-});
+export default createMiddleware(routing);
 
 export const config = {
-
-    matcher: [
-        '/((?!api|_next|.*\\..*).*)'
-    ]
-
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
 };

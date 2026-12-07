@@ -52,6 +52,7 @@
   "Rankings": {
     "title": "Rankings",
     "heading": "Rankings",
+    "description": "Leaderboard of the top players in the parcel sorting puzzle game. Check scores, lines, accuracy and play time, and try to beat the best record.",
     "nickname": "Nickname",
     "performance": "Performance",
     "line": "Line",

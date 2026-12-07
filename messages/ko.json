@@ -52,6 +52,7 @@
   "Rankings": {
     "title": "순위",
     "heading": "순위",
+    "description": "택배 분류 퍼즐 게임의 상위 플레이어 순위입니다. 성과, 라인, 정확도, 플레이 시간을 확인하고 최고 기록에 도전해 보세요.",
     "nickname": "별명",
     "performance": "성과",
     "line": "라인",

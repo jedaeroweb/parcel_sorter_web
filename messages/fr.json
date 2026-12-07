@@ -52,6 +52,7 @@
   "Rankings": {
     "title": "Classement",
     "heading": "Classement",
+    "description": "Classement des meilleurs joueurs du jeu de tri de colis. Consultez les scores, les lignes, la précision et le temps de jeu, et tentez de battre le record.",
     "nickname": "Pseudo",
     "performance": "Performance",
     "line": "Ligne",

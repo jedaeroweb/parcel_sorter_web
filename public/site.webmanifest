@@ -1,6 +1,9 @@
 {
-  "name": "parcel_sorter",
-  "short_name": "parcel_sorter",
+  "name": "Package Sorting Puzzle",
+  "short_name": "Package Sorter",
+  "description": "A free browser puzzle game: sort packages flowing on a conveyor belt within a limited time.",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -15,5 +18,7 @@
   ],
   "theme_color": "#5b8def",
   "background_color": "#5b8def",
-  "display": "standalone"
+  "display": "standalone",
+  "orientation": "landscape",
+  "categories": ["games", "entertainment"]
 }

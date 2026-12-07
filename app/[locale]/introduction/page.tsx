@@ -1,20 +1,28 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/src/seo";
 
-export async function generateMetadata({
-  params,
-}: {
+import type { Metadata } from "next";
+
+type Props = {
   params: Promise<{ locale: string }>;
-}) {
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
 
-  const t = await getTranslations({
-    locale,
-    namespace: "Introduction",
-  });
+  const t = await getTranslations({ locale, namespace: "Introduction" });
+  const home = await getTranslations({ locale, namespace: "Home" });
 
-  return {
-    title: `${t("title")}`,
-  };
+  const description = t("description").replace(/\s*\n\s*/g, " ");
+
+  return pageMetadata({
+    locale,
+    path: "/introduction",
+    title: t("title"),
+    fullTitle: `${t("title")} | ${home("title")}`,
+    description,
+    siteName: home("title"),
+  });
 }
 
 const STEPS = [
@@ -27,11 +35,14 @@ const STEPS = [
 
 const TIPS = ["plan", "rush", "group", "avoidDroppingItems"] as const;
 
-export default async function HowToPlay() {
+export default async function HowToPlay({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   const t = await getTranslations("Introduction");
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="mb-8 text-3xl font-bold">{t("heading")}</h1>
 
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -70,6 +81,6 @@ export default async function HowToPlay() {
           </ul>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

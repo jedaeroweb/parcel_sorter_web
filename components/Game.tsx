@@ -381,9 +381,9 @@ return (
     "
   >
     <div className="text-center space-y-6">
-      <h1 className="text-5xl font-bold text-green-400">
+      <h2 className="text-5xl font-bold text-green-400">
         {t("gameClear")}
-      </h1>
+      </h2>
 
       <p className="text-xl text-white">
         {t("allStagesCleared")}
@@ -479,9 +479,9 @@ return (
     "
   >
     <div className="text-center space-y-6">
-      <h1 className="text-5xl font-bold text-green-400">
+      <h2 className="text-5xl font-bold text-green-400">
         {stageMessage}
-      </h1>
+      </h2>
 
       <button
         onClick={() => {
@@ -515,9 +515,9 @@ return (
         "
       >
         <div className="text-center space-y-6">
-          <h1 className="text-5xl font-bold text-red-500">
+          <h2 className="text-5xl font-bold text-red-500">
              {t("gameOver")}
-          </h1>
+          </h2>
 
           <button
             onClick={() => {

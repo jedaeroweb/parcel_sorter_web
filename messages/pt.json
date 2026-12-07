@@ -52,6 +52,7 @@
   "Rankings": {
     "title": "Ranking",
     "heading": "Ranking",
+    "description": "Ranking dos melhores jogadores do jogo de separar encomendas. Veja pontuações, linhas, precisão e tempo de jogo e tente bater o recorde.",
     "nickname": "Apelido",
     "performance": "Desempenho",
     "line": "Linha",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 export default function Header() {
@@ -39,6 +39,7 @@ export default function Header() {
             className="sm:hidden text-3xl"
             onClick={() => setMenuOpen(true)}
             aria-label="menu"
+            aria-expanded={menuOpen}
           >
             ☰
           </button>

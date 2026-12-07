@@ -52,6 +52,7 @@
   "Rankings": {
     "title": "Clasificación",
     "heading": "Clasificación",
+    "description": "Clasificación de los mejores jugadores del juego de clasificar paquetes. Consulta puntuaciones, líneas, precisión y tiempo de juego, e intenta superar el récord.",
     "nickname": "Apodo",
     "performance": "Rendimiento",
     "line": "Línea",

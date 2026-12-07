@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Languages, Check } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import "flag-icons/css/flag-icons.min.css";
@@ -28,7 +28,7 @@ export default function Footer() {
       document.removeEventListener("pointerdown", handlePointerDown);
   }, [open]);
 
-  const locale = pathname.split("/")[1] || "ko";
+  const locale = useLocale();
 
 const langs = [
   { code: "ko", label: "한국어", flag: "kr" },
@@ -73,6 +73,8 @@ const langs = [
 
         <button
           onClick={() => setOpen(!open)}
+          aria-haspopup="true"
+          aria-expanded={open}
           className="
             flex items-center gap-2
             rounded-full
@@ -112,7 +114,10 @@ const langs = [
             {langs.map((lang) => (
               <Link
                 key={lang.code}
-                href={`/${lang.code}`}
+                href={pathname}
+                locale={lang.code}
+                hrefLang={lang.code}
+                lang={lang.code}
                 onClick={() => setOpen(false)}
                 className="
                   flex items-center justify-between

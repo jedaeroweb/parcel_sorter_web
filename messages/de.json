@@ -52,6 +52,7 @@
   "Rankings": {
     "title": "Bestenliste",
     "heading": "Bestenliste",
+    "description": "Bestenliste des Paketsortier-Puzzlespiels. Sieh dir Punkte, Linien, Genauigkeit und Spielzeit an und versuche, den Rekord zu schlagen.",
     "nickname": "Spitzname",
     "performance": "Leistung",
     "line": "Linie",

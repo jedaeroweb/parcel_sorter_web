@@ -1,5 +1,8 @@
-import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/src/seo";
+
+import type { Metadata } from "next";
 import { config } from "@/src/config";
 import {
   getLeaderboard,
@@ -7,6 +10,7 @@ import {
 } from "@/src/rankingApi";
 
 type Props = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     page?: string;
   }>;
@@ -22,25 +26,39 @@ function formatDuration(ms: number) {
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+  searchParams,
+}: Props): Promise<Metadata> {
   const { locale } = await params;
+  const { page } = await searchParams;
 
-  const t = await getTranslations({
+  const t = await getTranslations({ locale, namespace: "Rankings" });
+  const home = await getTranslations({ locale, namespace: "Home" });
+
+  const metadata = pageMetadata({
     locale,
-    namespace: "Rankings",
+    path: "/rankings",
+    title: t("title"),
+    fullTitle: `${t("title")} | ${home("title")}`,
+    description: t("description"),
+    siteName: home("title"),
   });
 
-  return {
-    title: `${t("title")}`,
-  };
+  // 2페이지 이후는 색인하지 않고 링크만 따라가게 (canonical 은 1페이지)
+  if (page && page !== "1") {
+    metadata.robots = { index: false, follow: true };
+  }
+
+  return metadata;
 }
 
 
 export default async function Rankings({
+  params,
   searchParams,
 }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   const t = await getTranslations("Rankings");
 
   const { page } = await searchParams;
@@ -77,7 +95,7 @@ export default async function Rankings({
   );
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="mb-8 text-3xl font-bold">
         {t("heading")}
       </h1>
@@ -194,7 +212,11 @@ export default async function Rankings({
   ).map((pageNo) => (
     <Link
       key={pageNo}
-      href={`/rankings?page=${pageNo}`}
+      href={{
+        pathname: "/rankings",
+        query: pageNo === 1 ? {} : { page: String(pageNo) },
+      }}
+      aria-current={pageNo === currentPage ? "page" : undefined}
       className={`
         min-w-10
         rounded-xl
@@ -226,6 +248,6 @@ export default async function Rankings({
     </Link>
   ))}
 </div>
-    </main>
+    </div>
   );
 }
