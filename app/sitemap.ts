@@ -10,6 +10,7 @@ const routes: {
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/rankings", priority: 0.8, changeFrequency: "daily" },
   { path: "/introduction", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

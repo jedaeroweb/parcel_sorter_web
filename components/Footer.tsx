@@ -1,7 +1,7 @@
 "use client";
 
 import { Languages, Check } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
@@ -29,6 +29,7 @@ export default function Footer() {
   }, [open]);
 
   const locale = useLocale();
+  const t = useTranslations("Footer");
 
 const langs = [
   { code: "ko", label: "한국어", flag: "kr" },
@@ -144,7 +145,22 @@ const langs = [
 
     </div>
 
-    {/* 오른쪽 : Copyright */}
+    {/* 오른쪽 : 개인정보취급방침 + Copyright */}
+    <div className="flex flex-col items-center gap-1 md:items-end">
+    <Link
+      href="/privacy"
+      className="
+        text-sm
+        font-bold
+        text-stone-700
+        dark:text-white
+        hover:text-amber-700
+        dark:hover:text-sky-400
+      "
+    >
+      {t("privacy")}
+    </Link>
+
     <address
       className="
         not-italic
@@ -174,6 +190,7 @@ const langs = [
 
       Copyleft © 2020 Jedaeroweb. All wrongs reserved.
     </address>
+    </div>
 
   </div>
 

@@ -63,5 +63,8 @@
     "empty": "Aucun classement pour le moment.",
     "submitFailed": "Échec de l'enregistrement du score.",
     "nicknameLength": "Le pseudo doit contenir entre {min} et {max} caractères."
+  },
+  "Footer": {
+    "privacy": "Politique de confidentialité"
   }
 }

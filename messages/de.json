@@ -63,5 +63,8 @@
     "empty": "Noch keine Einträge.",
     "submitFailed": "Ranglisteneintrag fehlgeschlagen.",
     "nicknameLength": "Der Spitzname muss {min}-{max} Zeichen lang sein."
+  },
+  "Footer": {
+    "privacy": "Datenschutzerklärung"
   }
 }

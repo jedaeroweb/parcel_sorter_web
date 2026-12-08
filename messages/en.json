@@ -63,5 +63,8 @@
     "empty": "No rankings yet.",
     "submitFailed": "Failed to submit your ranking.",
     "nicknameLength": "Nickname must be {min}-{max} characters."
+  },
+  "Footer": {
+    "privacy": "Privacy Policy"
   }
 }

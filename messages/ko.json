@@ -63,5 +63,8 @@
     "empty": "아직 등록된 랭킹이 없습니다.",
     "submitFailed": "랭킹 등록에 실패했습니다.",
     "nicknameLength": "별명은 {min}~{max}자로 입력해 주세요."
+  },
+  "Footer": {
+    "privacy": "개인정보취급방침"
   }
 }

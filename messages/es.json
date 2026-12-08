@@ -63,5 +63,8 @@
     "empty": "Aún no hay clasificaciones.",
     "submitFailed": "No se pudo registrar tu puntuación.",
     "nicknameLength": "El apodo debe tener entre {min} y {max} caracteres."
+  },
+  "Footer": {
+    "privacy": "Política de privacidad"
   }
 }

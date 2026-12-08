@@ -63,5 +63,8 @@
     "empty": "Ainda não há registros no ranking.",
     "submitFailed": "Não foi possível registrar sua pontuação.",
     "nicknameLength": "O apelido deve ter de {min} a {max} caracteres."
+  },
+  "Footer": {
+    "privacy": "Política de Privacidade"
   }
 }
