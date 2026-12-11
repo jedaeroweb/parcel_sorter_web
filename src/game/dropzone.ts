@@ -33,9 +33,6 @@ const BOTTOM_ZONE_Y = 280;
 /* RT 사이 간격 */
 const ZONE_GAP = 30;
 
-/* RT 와 오분류/파손 사이 간격 */
-const SPECIAL_ZONE_GAP = 20;
-
 /* 위쪽 RT 가 왼쪽 HUD 와 띄울 최소 간격 */
 const HUD_GAP = 20;
 
@@ -58,16 +55,15 @@ export function updateDropZones(
 
   const zoneWidth = 70;
 
-  const brokenZoneWidth = 100;
-  const wrongZoneWidth = 100;
-
   const gap = ZONE_GAP;
 
-  // 모든 RT 의 오른쪽 끝: 오분류/파손 바로 왼쪽
+  // 오분류/파손: 각 줄의 맨 오른쪽 칸
+  const specialX =
+    beltEndX - zoneWidth;
+
+  // 숫자 RT 의 오른쪽 끝: 오분류/파손 바로 왼쪽
   const rightEdge =
-    beltEndX -
-    Math.max(brokenZoneWidth, wrongZoneWidth) -
-    SPECIAL_ZONE_GAP;
+    specialX - gap;
 
   // 위쪽 줄에 HUD 를 가리지 않고 들어가는 RT 수
   const topAvailable =
@@ -141,13 +137,11 @@ export function updateDropZones(
     itemNo: -1,
     name: t("broken"),
 
-    x:
-      beltEndX -
-      brokenZoneWidth,
+    x: specialX,
 
     y: BOTTOM_ZONE_Y,
 
-    w: brokenZoneWidth,
+    w: zoneWidth,
     h: 50,
 
     count: 0,
@@ -158,9 +152,7 @@ export function updateDropZones(
 
     replacing: false,
 
-    targetX:
-      beltEndX -
-      brokenZoneWidth,
+    targetX: specialX,
 
     targetY: BOTTOM_ZONE_Y,
 
@@ -171,13 +163,11 @@ export function updateDropZones(
     itemNo: -2,
     name: t("miss"),
 
-    x:
-      beltEndX -
-      wrongZoneWidth,
+    x: specialX,
 
     y: TOP_ZONE_Y,
 
-    w: wrongZoneWidth,
+    w: zoneWidth,
     h: 50,
 
     count: 0,
@@ -188,9 +178,7 @@ export function updateDropZones(
 
     replacing: false,
 
-    targetX:
-      beltEndX -
-      wrongZoneWidth,
+    targetX: specialX,
 
     targetY: TOP_ZONE_Y,
 

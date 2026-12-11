@@ -722,6 +722,16 @@ export function drawDropZones(
     ctx.font =
       "bold 16px Arial";
 
+    /* 긴 이름(오분류/파손 번역)은 칸 안에 들어오게 줄인다 */
+    const nameWidth =
+      ctx.measureText(zone.name).width;
+    const maxNameWidth = zone.w - 8;
+
+    if (nameWidth > maxNameWidth) {
+      ctx.font =
+        `bold ${(16 * maxNameWidth) / nameWidth}px Arial`;
+    }
+
     ctx.textAlign =
       "center";
 
