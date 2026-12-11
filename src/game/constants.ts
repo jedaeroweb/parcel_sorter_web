@@ -30,10 +30,6 @@ export const RT_CAPACITY = 20;
 export const RT_CHANGE_THRESHOLD =
   Math.round(RT_CAPACITY * 0.9);
 
-export const STACK_COLS = 4;
-export const STACK_ROWS =
-  Math.ceil(MAX_STACK / STACK_COLS);
-
 export const STACK_SPACING = 40;
 
 export const MAX_GROUP_SIZE = 3;

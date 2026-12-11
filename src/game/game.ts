@@ -20,7 +20,6 @@ import {
 
 import {
   storeItem,
-  restackWarehouse,
 } from "./warehouse";
 
 import {
@@ -154,11 +153,6 @@ export function changeStage(
   );
 
   state.stackedItems.length = 0;
-
-  restackWarehouse(
-    state,
-    width
-  );
 }
 
 export function updateItems(

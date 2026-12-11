@@ -56,7 +56,6 @@ export const THEME_COLORS = {
     itemGroupText: "#ffffff",
     background: "#f3f4f6",
     warehouse: "#e7e5e4",
-    warehouseLine: "#d6d3d1",
     warehouseBorder: "#a8a29e",
     warehouseHover: "#fef3c7",
     warehouseHoverBorder: "#d97706",
@@ -83,7 +82,6 @@ export const THEME_COLORS = {
     itemGroupText: "#ffffff",
     background: "#17191d",
     warehouse: "#30343b",
-    warehouseLine: "#3a3f47",
     warehouseBorder: "#4b525d",
     warehouseHover: "#3a3524",
     warehouseHoverBorder: "#facc15",
@@ -219,33 +217,6 @@ export function drawWarehouse(
     ? colors.warehouseHover
     : colors.warehouse;
   ctx.fill();
-
-  /* 바닥 타일 줄눈 */
-  ctx.clip();
-  ctx.strokeStyle = colors.warehouseLine;
-  ctx.lineWidth = 1;
-
-  for (
-    let gx = warehouseX + 45;
-    gx < warehouseX + WAREHOUSE_W;
-    gx += 45
-  ) {
-    ctx.beginPath();
-    ctx.moveTo(gx + 0.5, WAREHOUSE_Y);
-    ctx.lineTo(gx + 0.5, WAREHOUSE_Y + WAREHOUSE_H);
-    ctx.stroke();
-  }
-
-  for (
-    let gy = WAREHOUSE_Y + 45;
-    gy < WAREHOUSE_Y + WAREHOUSE_H;
-    gy += 45
-  ) {
-    ctx.beginPath();
-    ctx.moveTo(warehouseX, gy + 0.5);
-    ctx.lineTo(warehouseX + WAREHOUSE_W, gy + 0.5);
-    ctx.stroke();
-  }
 
   ctx.restore();
 

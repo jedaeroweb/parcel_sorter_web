@@ -33,6 +33,9 @@ const BOTTOM_ZONE_Y = 280;
 /* RT 사이 간격 */
 const ZONE_GAP = 30;
 
+/* 일반 RT 와 오분류/파손 사이 간격 */
+const SPECIAL_ZONE_GAP = ZONE_GAP * 2;
+
 /* 위쪽 RT 가 왼쪽 HUD 와 띄울 최소 간격 */
 const HUD_GAP = 20;
 
@@ -63,7 +66,7 @@ export function updateDropZones(
 
   // 숫자 RT 의 오른쪽 끝: 오분류/파손 바로 왼쪽
   const rightEdge =
-    specialX - gap;
+    specialX - SPECIAL_ZONE_GAP;
 
   // 위쪽 줄에 HUD 를 가리지 않고 들어가는 RT 수
   const topAvailable =
