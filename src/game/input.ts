@@ -274,17 +274,13 @@ export function installInput(
     /*
      * RT 교체
      *
-     * 아이템 번호가 있는 일반 RT 영역을 클릭했을 때
+     * RT(오분류/파손 포함)의 교체 버튼을 클릭했을 때
      * 교체 조건을 만족하면 해당 RT를 교체 상태로 전환한다.
      *
      * RT 클릭은 드래그가 아니므로 pointer capture를 잡기 전에
      * 처리하고 바로 return 한다.
      */
 for (const zone of state.dropZones) {
-  if (Number(zone.itemNo) < 0) {
-    continue;
-  }
-
   /*
    * render.ts의 changeRT 버튼 영역
    *

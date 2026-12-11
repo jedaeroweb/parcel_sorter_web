@@ -26,6 +26,10 @@ export function getZoneAccuracy(
   ).toFixed(0);
 }
 
+/* 위/아래 줄 y. 오분류/파손도 같은 줄에 맞춰야 교체 버튼이 벨트나 화면 밖에 걸리지 않는다. */
+const TOP_ZONE_Y = 20;
+const BOTTOM_ZONE_Y = 280;
+
 /* RT 사이 간격 */
 const ZONE_GAP = 30;
 
@@ -104,8 +108,8 @@ export function updateDropZones(
         col * (zoneWidth + gap);
 
       const zoneY = isTop
-        ? 20
-        : 280;
+        ? TOP_ZONE_Y
+        : BOTTOM_ZONE_Y;
 
       state.dropZones.push({
         itemNo,
@@ -141,10 +145,10 @@ export function updateDropZones(
       beltEndX -
       brokenZoneWidth,
 
-    y: 320,
+    y: BOTTOM_ZONE_Y,
 
     w: brokenZoneWidth,
-    h: 40,
+    h: 50,
 
     count: 0,
     capacity: RT_CAPACITY,
@@ -158,9 +162,9 @@ export function updateDropZones(
       beltEndX -
       brokenZoneWidth,
 
-    targetY: 320,
+    targetY: BOTTOM_ZONE_Y,
 
-    originalY: 320,
+    originalY: BOTTOM_ZONE_Y,
   });
 
   state.dropZones.push({
@@ -171,7 +175,7 @@ export function updateDropZones(
       beltEndX -
       wrongZoneWidth,
 
-    y: 50,
+    y: TOP_ZONE_Y,
 
     w: wrongZoneWidth,
     h: 50,
@@ -188,9 +192,9 @@ export function updateDropZones(
       beltEndX -
       wrongZoneWidth,
 
-    targetY: 50,
+    targetY: TOP_ZONE_Y,
 
-    originalY: 50,
+    originalY: TOP_ZONE_Y,
   });
 }
 
