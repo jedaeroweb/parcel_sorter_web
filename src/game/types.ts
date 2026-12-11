@@ -37,7 +37,10 @@ export type DropZone = {
 
   replacing: boolean;
   targetX: number;
-  targetY: number;
+  /* 교체 진행도 (0~1) */
+  replaceProgress: number;
+  /* 교체가 끝나면 받을 점수 (교체 전 채워진 개수) */
+  replaceReward: number;
   originalY: number;
 };
 

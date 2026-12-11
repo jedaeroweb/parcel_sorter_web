@@ -306,10 +306,7 @@ for (const zone of state.dropZones) {
     my <= buttonY + buttonH
   ) {
     if (canReplaceZone(zone)) {
-      startReplaceZone(
-        zone,
-        context.height
-      );
+      startReplaceZone(zone);
     }
 
     return;
@@ -1043,6 +1040,8 @@ function finishDrag(
   ) {
 
     if (
+
+      zone.replacing ||
 
       !isDropZoneHit(
 

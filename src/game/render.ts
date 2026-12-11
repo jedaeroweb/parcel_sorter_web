@@ -20,7 +20,9 @@ import {
 } from "./warehouse";
 
 import {
+  getReplaceMotion,
   getZoneAccuracy,
+  REPLACE_LANDED,
 } from "./dropzone";
 
 export type GameTheme = "light" | "dark";
@@ -646,6 +648,55 @@ export function drawDraggingItem(
   );
 }
 
+/* 교체 중인 RT 의 빈자리: 점선 칸, 안내 문구, 진행 막대, 완료 표시 */
+function drawReplaceSlot(
+  ctx: CanvasRenderingContext2D,
+  zone: DropZone,
+  colors: (typeof THEME_COLORS)[GameTheme],
+  label: string
+) {
+  const { x, w, h, originalY: y } = zone;
+  const progress = zone.replaceProgress;
+
+  ctx.save();
+
+  ctx.strokeStyle = colors.zoneBorder;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 4]);
+  ctx.strokeRect(x, y, w, h);
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#888";
+  ctx.font = "bold 12px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(label, x + w / 2, y + 85);
+
+  ctx.fillStyle = colors.zone;
+  ctx.fillRect(x, y + 91, w, 4);
+  ctx.fillStyle = "#22c55e";
+  ctx.fillRect(x, y + 91, w * progress, 4);
+
+  /* 새 RT 가 자리 잡으면 초록 테두리가 퍼지며 사라진다 */
+  if (progress >= REPLACE_LANDED) {
+    const u =
+      (progress - REPLACE_LANDED) /
+      (1 - REPLACE_LANDED);
+    const spread = 2 + u * 8;
+
+    ctx.globalAlpha = 1 - u;
+    ctx.strokeStyle = "#22c55e";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(
+      x - spread,
+      y - spread,
+      w + spread * 2,
+      h + spread * 2
+    );
+  }
+
+  ctx.restore();
+}
+
 export function drawDropZones(
   rc: RenderContext
 ) {
@@ -668,8 +719,27 @@ export function drawDropZones(
   for (
     const zone of state.dropZones
   ) {
+    ctx.save();
+
+    if (zone.replacing) {
+      drawReplaceSlot(
+        ctx,
+        zone,
+        colors,
+        t("changingRt")
+      );
+
+      const centerX = zone.x + zone.w / 2;
+      const centerY = zone.y + zone.h / 2;
+
+      ctx.translate(centerX, centerY);
+      ctx.rotate(
+        getReplaceMotion(zone.replaceProgress).tilt
+      );
+      ctx.translate(-centerX, -centerY);
+    }
+
     ctx.fillStyle = colors.zone;
-      "#1b1616";
 
     ctx.fillRect(
       zone.x,
@@ -730,20 +800,10 @@ export function drawDropZones(
       zone.y + 65
     );
 
-    if (zone.replacing) {
-      ctx.fillStyle =
-        "#888";
+    ctx.restore();
 
-      ctx.font =
-        "bold 12px Arial";
-
-      ctx.fillText(
-        t("changingRt"),
-        zone.x +
-          zone.w / 2,
-        zone.y + 85
-      );
-    } else if (
+    if (
+      !zone.replacing &&
       zone.count >=
       RT_CHANGE_THRESHOLD
     ) {

@@ -129,7 +129,8 @@ export function updateDropZones(
         replacing: false,
 
         targetX: zoneX,
-        targetY: zoneY,
+        replaceProgress: 0,
+        replaceReward: 0,
 
         originalY: zoneY,
       });
@@ -157,7 +158,8 @@ export function updateDropZones(
 
     targetX: specialX,
 
-    targetY: BOTTOM_ZONE_Y,
+    replaceProgress: 0,
+    replaceReward: 0,
 
     originalY: BOTTOM_ZONE_Y,
   });
@@ -183,7 +185,8 @@ export function updateDropZones(
 
     targetX: specialX,
 
-    targetY: TOP_ZONE_Y,
+    replaceProgress: 0,
+    replaceReward: 0,
 
     originalY: TOP_ZONE_Y,
   });
@@ -249,21 +252,67 @@ export function canReplaceZone(
   );
 }
 
-export function startReplaceZone(
-  zone: DropZone,
-  height: number
-) {
-  zone.replacing = true;
+/*
+ * RT 교체에 걸리는 시간 (60fps 기준 프레임, 약 2.1초).
+ * 아래 구간 값은 전체를 1로 본 진행도다.
+ */
+export const REPLACE_FRAMES = 126;
 
-  zone.targetY =
-    zone.y < height / 2
-      ? -100
-      : height + 100;
+const LIFT_END = 0.14;
+const OUT_END = 0.42;
+const SWAP_AT = 0.46;
+const IN_START = 0.5;
+
+/* 새 RT 가 제자리에 닿는 시점. 이후는 완료 표시 구간이다. */
+export const REPLACE_LANDED = 0.86;
+
+/*
+ * 교체 진행도(0~1)에 따른 카드 움직임.
+ * offset: 0 이면 제자리, 1 이면 화면 밖. tilt: 기울기(라디안).
+ */
+export function getReplaceMotion(progress: number) {
+  /* 덜컹거리며 반대쪽으로 살짝 당겨진다 */
+  if (progress < LIFT_END) {
+    const u = progress / LIFT_END;
+
+    return {
+      offset: -0.06 * Math.sin((u * Math.PI) / 2),
+      tilt: 0.04 * Math.sin(u * Math.PI * 4),
+    };
+  }
+
+  /* 기울어지며 점점 빠르게 빠져나간다 */
+  if (progress < OUT_END) {
+    const u = (progress - LIFT_END) / (OUT_END - LIFT_END);
+
+    return {offset: -0.06 + 1.06 * u * u * u, tilt: 0.12 * u};
+  }
+
+  if (progress < IN_START) {
+    return {offset: 1, tilt: 0};
+  }
+
+  /* 새 RT 가 들어와 살짝 지나쳤다가 자리 잡는다 */
+  if (progress < REPLACE_LANDED) {
+    const u = (progress - IN_START) / (REPLACE_LANDED - IN_START);
+    const v = u - 1;
+
+    return {offset: -2.2 * v * v * v - 1.2 * v * v, tilt: 0.12 * v};
+  }
+
+  return {offset: 0, tilt: 0};
+}
+
+export function startReplaceZone(zone: DropZone) {
+  zone.replacing = true;
+  zone.replaceProgress = 0;
+
+  /* 묶음 상자 때문에 정원을 넘겨도 보상은 정원까지만 준다 */
+  zone.replaceReward = Math.min(zone.count, zone.capacity);
 }
 
 export function updateReplacingZones(
   state: GameState,
-  width: number,
   height: number
 ) {
   for (const zone of state.dropZones) {
@@ -271,46 +320,40 @@ export function updateReplacingZones(
       continue;
     }
 
-    zone.y +=
-      (zone.targetY - zone.y) *
-      0.1;
+    const before = zone.replaceProgress;
 
-    if (
-      Math.abs(
-        zone.targetY - zone.y
-      ) < 2
-    ) {
-      if (
-        zone.targetY < 0 ||
-        zone.targetY > height
-      ) {
-        zone.count = 0;
-        zone.success = 0;
-        zone.fail = 0;
+    zone.replaceProgress = Math.min(1, before + 1 / REPLACE_FRAMES);
 
-        state.score += 30;
-        state.scoreBounce = 12;
-
-        state.scoreEffects.push({
-          text: "+30",
-          x: state.scoreEffectX,
-          y: 30,
-          life: 50,
-        });
-
-        zone.y =
-          zone.originalY <
-          height / 2
-            ? -100
-            : height + 100;
-
-        zone.targetY =
-          zone.originalY;
-      } else {
-        zone.replacing = false;
-        zone.y =
-          zone.originalY;
-      }
+    /* 화면 밖에 있을 때 빈 RT 로 바꾼다 */
+    if (before < SWAP_AT && zone.replaceProgress >= SWAP_AT) {
+      zone.count = 0;
+      zone.success = 0;
+      zone.fail = 0;
     }
+
+    if (zone.replaceProgress >= 1) {
+      zone.replacing = false;
+      zone.replaceProgress = 0;
+      zone.y = zone.originalY;
+
+      state.score += zone.replaceReward;
+      state.scoreBounce = 12;
+
+      state.scoreEffects.push({
+        text: `+${zone.replaceReward}`,
+        x: state.scoreEffectX,
+        y: 30,
+        life: 50,
+      });
+
+      continue;
+    }
+
+    const outsideY = zone.originalY < height / 2 ? -100 : height + 100;
+
+    zone.y =
+      zone.originalY +
+      (outsideY - zone.originalY) *
+        getReplaceMotion(zone.replaceProgress).offset;
   }
 }

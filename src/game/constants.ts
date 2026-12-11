@@ -27,8 +27,8 @@ export const ITEM_TEXT_ALIGN = "center";
 export const MAX_STACK = 30;
 
 export const RT_CAPACITY = 20;
-export const RT_CHANGE_THRESHOLD =
-  Math.round(RT_CAPACITY * 0.9);
+/* RT 에 상자가 이만큼 차면 교체할 수 있다 */
+export const RT_CHANGE_THRESHOLD = 17;
 
 export const STACK_SPACING = 40;
 

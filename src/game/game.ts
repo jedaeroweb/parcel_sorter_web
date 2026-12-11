@@ -337,15 +337,14 @@ export function updateGame(
       ) % 40;
 
     updateItems(runtime);
+
+    updateReplacingZones(
+      state,
+      runtime.height
+    );
   }
 
   updateScore(state);
-
-  updateReplacingZones(
-    state,
-    runtime.width,
-    runtime.height
-  );
 
   if (
     state.remainTime <= 0
