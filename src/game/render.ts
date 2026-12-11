@@ -350,7 +350,36 @@ export function drawBrokenMark(
   ctx.restore();
 }
 
-/* 상자 한 개의 몸통: 그림자, 본체, 덮개 접힌 선, 테이프 */
+const TAPE_COLOR = "#fbc91b";
+
+/*
+ * 입체 상자의 치수. 클릭 영역(size x size)을 벗어나지 않게
+ * 앞면을 왼쪽 아래에 두고, 윗면과 옆면을 남는 공간에 그린다.
+ */
+function getBoxFaces(s: number) {
+  const depthX = Math.round(s * 0.18);
+  const depthY = Math.round(s * 0.24);
+
+  return {
+    depthX,
+    depthY,
+    frontW: s - depthX,
+    frontH: s - depthY,
+  };
+}
+
+function polygonPath(
+  ctx: CanvasRenderingContext2D,
+  points: [number, number][]
+) {
+  ctx.beginPath();
+  points.forEach(([px, py], i) =>
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)
+  );
+  ctx.closePath();
+}
+
+/* 택배상자 한 개의 몸통: 그림자, 앞면/윗면/옆면, 노란 테이프 */
 function drawBoxBody(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -359,54 +388,107 @@ function drawBoxBody(
   color: string,
   lifted: boolean
 ) {
-  const r = 5;
+  const { depthX, depthY, frontW, frontH } =
+    getBoxFaces(s);
+
+  const frontY = y + depthY;
+  const frontR = x + frontW;
+  const right = x + s;
+  const bottom = y + s;
+  const sideBottom = bottom - depthY;
+
+  const tapeW = Math.round(s * 0.22);
+  const tapeX = x + (frontW - tapeW) / 2;
+
+  const outline: [number, number][] = [
+    [x, frontY],
+    [x + depthX, y],
+    [right, y],
+    [right, sideBottom],
+    [frontR, bottom],
+    [x, bottom],
+  ];
 
   ctx.save();
+  ctx.lineJoin = "round";
 
-  ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-  ctx.shadowBlur = lifted ? 14 : 3;
-  ctx.shadowOffsetY = lifted ? 8 : 2;
-
-  ctx.beginPath();
-  ctx.roundRect(x, y, s, s, r);
+  /* 바닥 그림자 (상자 전체 윤곽) */
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+  ctx.shadowBlur = lifted ? 14 : 4;
+  ctx.shadowOffsetX = lifted ? 5 : 2;
+  ctx.shadowOffsetY = lifted ? 10 : 2;
+  polygonPath(ctx, outline);
   ctx.fillStyle = color;
   ctx.fill();
-
   ctx.restore();
 
-  ctx.save();
-
-  ctx.beginPath();
-  ctx.roundRect(x, y, s, s, r);
-  ctx.clip();
-
-  /* 위는 밝게, 아래는 어둡게 해서 입체감 */
-  const grad = ctx.createLinearGradient(0, y, 0, y + s);
-  grad.addColorStop(0, "rgba(255, 255, 255, 0.18)");
-  grad.addColorStop(1, "rgba(0, 0, 0, 0.14)");
+  /* 앞면: 아래로 갈수록 어둡게 */
+  const grad = ctx.createLinearGradient(
+    0,
+    frontY,
+    0,
+    bottom
+  );
+  grad.addColorStop(0, shade(color, 0.06));
+  grad.addColorStop(1, shade(color, -0.12));
   ctx.fillStyle = grad;
-  ctx.fillRect(x, y, s, s);
+  ctx.fillRect(x, frontY, frontW, frontH);
 
-  /* 덮개 접힌 선 */
-  ctx.strokeStyle = shade(color, -0.25);
-  ctx.lineWidth = 1;
+  /* 골판지 세로 결 */
+  ctx.fillStyle = "rgba(90, 55, 20, 0.07)";
+  for (let gx = 2; gx < frontW; gx += 4) {
+    ctx.fillRect(x + gx, frontY, 1, frontH);
+  }
+
+  /* 윗면: 빛을 받아 가장 밝다 */
+  polygonPath(ctx, [
+    [x, frontY],
+    [x + depthX, y],
+    [right, y],
+    [frontR, frontY],
+  ]);
+  ctx.fillStyle = shade(color, 0.32);
+  ctx.fill();
+
+  /* 옆면: 그늘져서 가장 어둡다 */
+  polygonPath(ctx, [
+    [frontR, frontY],
+    [right, y],
+    [right, sideBottom],
+    [frontR, bottom],
+  ]);
+  ctx.fillStyle = shade(color, -0.32);
+  ctx.fill();
+
+  /* 노란 테이프: 윗면을 비스듬히 지나 앞면으로 꺾인다 */
+  ctx.fillStyle = TAPE_COLOR;
+  ctx.fillRect(tapeX, frontY, tapeW, frontH);
+
+  polygonPath(ctx, [
+    [tapeX, frontY],
+    [tapeX + depthX, y],
+    [tapeX + depthX + tapeW, y],
+    [tapeX + tapeW, frontY],
+  ]);
+  ctx.fillStyle = shade(TAPE_COLOR, 0.4);
+  ctx.fill();
+
+  /* 세 면이 만나는 모서리 */
   ctx.beginPath();
-  ctx.moveTo(x, y + s * 0.26 + 0.5);
-  ctx.lineTo(x + s, y + s * 0.26 + 0.5);
+  ctx.moveTo(x, frontY);
+  ctx.lineTo(frontR, frontY);
+  ctx.lineTo(right, y);
+  ctx.moveTo(frontR, frontY);
+  ctx.lineTo(frontR, bottom);
+  ctx.strokeStyle = "rgba(80, 45, 10, 0.4)";
+  ctx.lineWidth = 1;
   ctx.stroke();
 
-  /* 가운데 테이프 */
-  ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
-  ctx.fillRect(x + s / 2 - 5, y, 10, s * 0.26);
-
-  ctx.restore();
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(x + 0.5, y + 0.5, s - 1, s - 1, r);
-  ctx.strokeStyle = shade(color, -0.4);
-  ctx.lineWidth = 1;
+  polygonPath(ctx, outline);
+  ctx.strokeStyle = shade(color, -0.5);
   ctx.stroke();
+
   ctx.restore();
 }
 
@@ -439,11 +521,13 @@ export function drawItem(
     );
   }
 
-  /* 운송장 라벨 */
-  const labelX = item.x + 5;
-  const labelY = item.y + s * 0.38;
-  const labelW = s - 10;
-  const labelH = s * 0.42;
+  /* 운송장 라벨: 앞면에 붙인다 */
+  const { depthY, frontW } = getBoxFaces(s);
+
+  const labelX = item.x + 3;
+  const labelY = item.y + depthY + s * 0.1;
+  const labelW = frontW - 6;
+  const labelH = s * 0.38;
 
   ctx.save();
 

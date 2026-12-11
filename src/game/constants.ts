@@ -12,12 +12,13 @@ export const BELT_HEIGHT = 100;
 
 export const ITEM_SIZE = 50;
 
+/* 골판지 상자 색 (밝은 크라프트 ~ 짙은 크라프트) */
 export const ITEM_COLORS = [
-  "#ff6b6b",
-  "#4ecdc4",
-  "#ffe66d",
-  "#95e1d3",
-  "#a29bfe",
+  "#d2a36c",
+  "#c99860",
+  "#c08d55",
+  "#d8ad7a",
+  "#b98650",
 ];
 
 export const ITEM_FONT = "bold 18px Arial";
