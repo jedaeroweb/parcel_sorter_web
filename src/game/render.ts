@@ -2,6 +2,7 @@ import type {
   GameState,
   Item,
   DropZone,
+  FlashType,
 } from "./types";
 
 import {
@@ -24,6 +25,13 @@ import {
   getZoneAccuracy,
   REPLACE_LANDED,
 } from "./dropzone";
+
+import {
+  FLASH_X,
+  getFlashAlpha,
+  getFlashMaxWidth,
+  wrapText,
+} from "./flash";
 
 export type GameTheme = "light" | "dark";
 
@@ -893,6 +901,73 @@ export function drawPausedButton(
 
   ctx.textAlign =
     "left";
+}
+
+/* 플래시 메시지 종류별 [배경, 글자] 색 */
+const FLASH_COLORS: Record<FlashType, [string, string]> = {
+  info: ["#2563eb", "#ffffff"],
+  success: ["#15803d", "#ffffff"],
+  warning: ["#facc15", "#1c1917"],
+};
+
+/* 왼쪽 HUD(퇴근까지) 아래, 벨트 위 */
+const FLASH_Y = 76;
+
+export function drawFlash(
+  rc: RenderContext
+) {
+  const { ctx, state } = rc;
+  const flash = state.flash;
+
+  if (!flash) {
+    return;
+  }
+
+  const padX = 10;
+  const padY = 6;
+  const lineHeight = 18;
+
+  ctx.save();
+
+  ctx.globalAlpha = getFlashAlpha(flash);
+  ctx.font = "bold 14px Arial";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+
+  const measure = (text: string) =>
+    ctx.measureText(text).width;
+
+  const lines = wrapText(
+    flash.text,
+    getFlashMaxWidth(state) - padX * 2,
+    measure
+  );
+
+  const [background, color] =
+    FLASH_COLORS[flash.type];
+
+  ctx.beginPath();
+  ctx.roundRect(
+    FLASH_X,
+    FLASH_Y,
+    Math.max(...lines.map(measure)) + padX * 2,
+    lines.length * lineHeight + padY * 2,
+    6
+  );
+  ctx.fillStyle = background;
+  ctx.fill();
+
+  ctx.fillStyle = color;
+
+  lines.forEach((line, i) => {
+    ctx.fillText(
+      line,
+      FLASH_X + padX,
+      FLASH_Y + padY + lineHeight * (i + 0.5)
+    );
+  });
+
+  ctx.restore();
 }
 
 export function drawScoreEffects(

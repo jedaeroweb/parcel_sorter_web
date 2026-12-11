@@ -1,6 +1,8 @@
+import { sfxSetting } from "./soundSettings";
+
 let audioCtx: AudioContext | null = null;
 
-function getContext(): AudioContext {
+export function getContext(): AudioContext {
   if (!audioCtx) {
     audioCtx = new AudioContext();
   }
@@ -13,6 +15,8 @@ function getContext(): AudioContext {
 }
 
 export function playCorrectSound() {
+  if (!sfxSetting.isEnabled()) return;
+
   const ctx = getContext();
 
   [
@@ -40,6 +44,8 @@ export function playCorrectSound() {
 }
 
 export function playWrongSound() {
+  if (!sfxSetting.isEnabled()) return;
+
   const ctx = getContext();
 
   const osc = ctx.createOscillator();

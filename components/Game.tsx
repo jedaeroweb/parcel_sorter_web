@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SoundToggles from "@/components/SoundToggles";
 import { initGame } from "@/src/initGame";
+import { rewindBgm, startBgm, stopBgm } from "@/src/bgm";
+import { bgmSetting, useSoundSetting } from "@/src/soundSettings";
 import { useTranslations } from "next-intl";
 import type { GameResult } from "@/src/game/game";
 import { STAGES } from "@/src/game/stages";
@@ -40,6 +43,7 @@ const [gameClear, setGameClear] = useState(false);
 const canvasRef = useRef<HTMLCanvasElement>(null);
 const gameRef = useRef<any>(null);
 const [paused, setPaused] = useState(false);
+const bgmEnabled = useSoundSetting(bgmSetting);
 const t = useTranslations("Game");
 const homeT = useTranslations("Home");
 const rankingsT = useTranslations("Rankings");
@@ -189,6 +193,65 @@ useEffect(() => {
     );
   };
 }, []);
+
+// 게임 화면이 떠 있고 결과 화면이 가리지 않는 상태 (일시정지 포함)
+const inPlay =
+  gameStarted &&
+  !isPortrait &&
+  !gameOver &&
+  !gameClear &&
+  !stageClear &&
+  !rankingModal;
+
+// 배경 음악: 새 게임은 처음부터, 일시정지 후에는 이어서
+useEffect(() => {
+  if (gameStarted) rewindBgm();
+}, [gameStarted]);
+
+const bgmPlaying = inPlay && !paused && bgmEnabled;
+
+useEffect(() => {
+  if (!bgmPlaying) return;
+
+  startBgm();
+
+  return stopBgm;
+}, [bgmPlaying]);
+
+// 스페이스 바: 게임 중이면 일시정지, 일시정지 중이면 계속
+useEffect(() => {
+  if (!inPlay) return;
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.code !== "Space") return;
+
+    // 입력창이나 버튼에 포커스가 있으면 원래 동작을 막지 않는다
+    if (
+      e.target instanceof Element &&
+      e.target.closest(
+        "input, textarea, select, button, a, [contenteditable]"
+      )
+    ) {
+      return;
+    }
+
+    // 페이지 스크롤 방지
+    e.preventDefault();
+
+    // 누르고 있을 때 반복해서 바뀌지 않게
+    if (e.repeat) return;
+
+    if (paused) {
+      gameRef.current?.resume();
+    } else {
+      gameRef.current?.pause();
+    }
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+
+  return () => window.removeEventListener("keydown", handleKeyDown);
+}, [inPlay, paused]);
 
 useEffect(() => {
   const update = () => {
@@ -342,6 +405,8 @@ if (!gameStarted) {
           >
             ▶ {homeT("play")}
           </button>
+
+          <SoundToggles variant="start" />
         </div>
       )}
     </div>
@@ -380,6 +445,8 @@ return (
     h-auto
   "
 />
+
+<SoundToggles variant="game" />
 
 
 {rankingModal && rankingData && (

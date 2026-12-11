@@ -22,10 +22,19 @@ import {
   storeItem,
 } from "./warehouse";
 
+import { updateFlash } from "./flash";
+
 import {
   updateDropZones,
   updateReplacingZones,
 } from "./dropzone";
+
+/* 상자가 벨트 끝에서 멈추는 자리와, 밀렸을 때 상자 사이 간격 */
+const WAIT_LINE_OFFSET = 36;
+const ITEM_GAP = 35;
+
+/* 벨트가 이만큼 밀리면 정체로 본다 */
+const JAM_RATIO = 1 / 3;
 
 export type GameCallbacks = {
   onGameOver: (result: GameResult) => void;
@@ -155,6 +164,53 @@ export function changeStage(
   state.stackedItems.length = 0;
 }
 
+/*
+ * 벨트 끝에서부터 간격 없이 밀려 있는 줄이 벨트에서 차지하는 비율 (0~1).
+ * 바닥에 자리가 나서 줄이 조금씩 움직이는 동안에도 정체로 본다.
+ */
+export function getBeltJam(
+  state: GameState,
+  beltEndX: number
+) {
+  const waitLineX = beltEndX - WAIT_LINE_OFFSET;
+
+  const held = state.draggingItem;
+
+  const xs = state.items
+    .filter(
+      (item) =>
+        item !== held &&
+        !held?.group?.items.includes(item)
+    )
+    .map((item) => item.x)
+    .sort((a, b) => b - a);
+
+  let tail = waitLineX;
+
+  for (const x of xs) {
+    /* 이동 오차 1px 까지는 붙어 있는 것으로 본다 */
+    if (x < tail - ITEM_GAP - 1) {
+      break;
+    }
+
+    tail = Math.min(tail, x);
+  }
+
+  return (waitLineX - tail) / waitLineX;
+}
+
+/* 위급 단계: 0 평소, 1 바닥이 가득 참, 2 벨트가 1/3 이상 정체 */
+export function getUrgency(
+  state: GameState,
+  beltEndX: number
+): 0 | 1 | 2 {
+  if (getBeltJam(state, beltEndX) >= JAM_RATIO) {
+    return 2;
+  }
+
+  return state.stackedItems.length >= MAX_STACK ? 1 : 0;
+}
+
 export function updateItems(
   runtime: GameRuntime
 ) {
@@ -169,10 +225,7 @@ export function updateItems(
       state.currentStage
     ].beltSpeed;
 
-  const waitLineX =
-    beltEndX - 36;
-
-  const itemGap = 35;
+  const waitLineX = beltEndX - WAIT_LINE_OFFSET;
 
   let blockedAtEntrance =
     false;
@@ -235,7 +288,7 @@ export function updateItems(
     } else {
       targetX =
         movingItems[i - 1].x -
-        itemGap;
+        ITEM_GAP;
     }
 
     const oldX =
@@ -345,6 +398,8 @@ export function updateGame(
   }
 
   updateScore(state);
+
+  updateFlash(state);
 
   if (
     state.remainTime <= 0

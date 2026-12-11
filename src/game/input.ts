@@ -72,11 +72,15 @@ import {
 
 
 
+import { showFlash } from "./flash";
+
 import { playCorrectSound, playWrongSound } from "../sound";
 
 
 
 export type InputContext = {
+
+  t: (key: string) => string;
 
   canvas: HTMLCanvasElement;
 
@@ -1152,6 +1156,21 @@ function finishDrag(
         -5
 
       );
+
+      /* 파손이면서 오분류인 상자는 파손 RT 가 정답이다 */
+      const hint = draggingItem.broken
+        ? "brokenHint"
+        : draggingItem.miss
+          ? "missHint"
+          : null;
+
+      if (hint) {
+        showFlash(
+          state,
+          context.t(hint),
+          { type: "warning" }
+        );
+      }
 
     }
 

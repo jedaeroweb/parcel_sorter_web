@@ -14,6 +14,8 @@ import {
 
 
 
+import { setBgmUrgency } from "./bgm";
+
 import { STAGES } from "./game/stages";
 
 
@@ -31,6 +33,7 @@ import {
   changeStage,
 
   updateGame,
+  getUrgency,
 
 } from "./game/game";
 
@@ -49,6 +52,7 @@ import {
 
   drawConveyor,
 
+  drawFlash,
   drawWarehouse,
 
   drawItems,
@@ -299,6 +303,8 @@ export function initGame(
   const removeInput =
 
     installInput({
+
+      t,
 
       canvas,
 
@@ -958,12 +964,14 @@ function loop() {
   drawHud();
 
   updateGame(runtime);
+  setBgmUrgency(getUrgency(state, BELT_END_X));
 
   drawConveyor(rc);
   drawWarehouse(rc);
   drawItems(rc);
   drawStackedItems(rc);
   drawDropZones(rc);
+  drawFlash(rc);
   drawDraggingItem(rc);
   drawScoreEffects(rc);
 

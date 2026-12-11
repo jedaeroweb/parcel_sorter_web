@@ -212,8 +212,9 @@ export function checkDrop(
   item: any,
   zone: DropZone
 ) {
+  /* 파손 상자는 어느 RT 에나 들어가지만, 파손 RT 가 아니면 오답이다 */
   if (item.broken && zone.itemNo !== -1) {
-    return null;
+    return false;
   }
 
   if (

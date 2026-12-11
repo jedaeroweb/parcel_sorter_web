@@ -66,12 +66,28 @@ export type ScoreEffect = {
   life: number;
 };
 
+export type FlashType = "info" | "success" | "warning";
+
+export type FlashMessage = {
+  text: string;
+  type: FlashType;
+
+  /* 전체 / 남은 시간 (ms) */
+  duration: number;
+  remaining: number;
+  lastTick: number;
+};
+
 export type GameState = {
   items: Item[];
   stackedItems: Item[];
   dropZones: DropZone[];
 
   scoreEffects: ScoreEffect[];
+
+  flash: FlashMessage | null;
+  /* once 로 이미 보여준 플래시 */
+  shownFlashes: string[];
 
   currentStage: number;
   /* 게임을 시작한 라인 (0-based) */
