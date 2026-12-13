@@ -23,7 +23,10 @@
     "plan": "Planifiez à l'avance.",
     "rush": "Ne vous précipitez pas.",
     "group": "Regroupez et organisez les objets similaires.",
-    "avoidDroppingItems": "Essayez de ne pas laisser tomber les objets."
+    "avoidDroppingItems": "Essayez de ne pas laisser tomber les objets.",
+    "app-heading": "Jouez sur mobile",
+    "app-description": "Le jeu de tri est aussi disponible sur iPhone et iPad.\nRelevez le défi du centre logistique partout, à tout moment.",
+    "app-store-button": "Télécharger dans l'App Store"
   },
   "Game": {
     "gameOver": "Vous êtes viré !!",

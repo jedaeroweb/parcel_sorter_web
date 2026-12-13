@@ -23,7 +23,10 @@
     "plan": "提前做好规划。",
     "rush": "不要慌张。",
     "group": "把相似的货物整理到一起。",
-    "avoidDroppingItems": "尽量不要让货物掉到地上。"
+    "avoidDroppingItems": "尽量不要让货物掉到地上。",
+    "app-heading": "在手机上畅玩",
+    "app-description": "物流中心分拣游戏现已登陆 iPhone 和 iPad。\n随时随地，用指尖挑战你的分拣速度。",
+    "app-store-button": "在 App Store 下载"
   },
   "Game": {
     "gameOver": "你被解雇了！！",

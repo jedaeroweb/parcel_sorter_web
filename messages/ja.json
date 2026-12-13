@@ -23,7 +23,10 @@
     "plan": "事前に計画しましょう。",
     "rush": "慌てないでください。",
     "group": "似た荷物をまとめて整理しましょう。",
-    "avoidDroppingItems": "できるだけ荷物を落とさないようにしましょう。"
+    "avoidDroppingItems": "できるだけ荷物を落とさないようにしましょう。",
+    "app-heading": "モバイルアプリで遊ぼう",
+    "app-description": "iPhone・iPadでも物流センター仕分けゲームをプレイできます。\nいつでもどこでも、指先で仕分けの腕前を試してみましょう。",
+    "app-store-button": "App Storeからダウンロード"
   },
   "Game": {
     "gameOver": "解雇されました!!",

@@ -23,7 +23,10 @@
     "plan": "Planifica con antelación.",
     "rush": "No te apresures.",
     "group": "Agrupa y organiza los objetos similares.",
-    "avoidDroppingItems": "Intenta no dejar caer los objetos."
+    "avoidDroppingItems": "Intenta no dejar caer los objetos.",
+    "app-heading": "Juega en el móvil",
+    "app-description": "El juego de clasificación también está disponible para iPhone y iPad.\nLleva el reto del centro logístico contigo, cuando y donde quieras.",
+    "app-store-button": "Descárgalo en el App Store"
   },
   "Game": {
     "gameOver": "¡¡Has sido despedido!!",

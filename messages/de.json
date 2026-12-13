@@ -23,7 +23,10 @@
     "plan": "Plane im Voraus.",
     "rush": "Überstürze nichts.",
     "group": "Gruppiere und sortiere ähnliche Gegenstände.",
-    "avoidDroppingItems": "Versuche, möglichst keine Gegenstände fallen zu lassen."
+    "avoidDroppingItems": "Versuche, möglichst keine Gegenstände fallen zu lassen.",
+    "app-heading": "Auch als App",
+    "app-description": "Das Sortierspiel gibt es auch für iPhone und iPad.\nNimm die Logistikzentrum-Herausforderung überallhin mit.",
+    "app-store-button": "Laden im App Store"
   },
   "Game": {
     "gameOver": "Du bist gefeuert!!",

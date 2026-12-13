@@ -23,7 +23,10 @@
     "plan": "Plan ahead.",
     "rush": "Don't rush.",
     "group": "Keep similar packages together.",
-    "avoidDroppingItems": "Try not to drop any items."
+    "avoidDroppingItems": "Try not to drop any items.",
+    "app-heading": "Play on Mobile",
+    "app-description": "The sorting game is also available on iPhone and iPad.\nTake the logistics center challenge with you, anytime and anywhere.",
+    "app-store-button": "Download on the App Store"
   },
   "Game": {
     "gameOver": "You're fired!!",

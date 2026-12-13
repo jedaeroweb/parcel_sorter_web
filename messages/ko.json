@@ -23,7 +23,10 @@
     "plan": "미리 계획하세요.",
     "rush": "서두르지 마세요.",
     "group": "비슷한 물건끼리 모아 정리하세요.",
-    "avoidDroppingItems": "최대한 아이템을 떨어뜨리지 않도록 하세요."
+    "avoidDroppingItems": "최대한 아이템을 떨어뜨리지 않도록 하세요.",
+    "app-heading": "모바일 앱으로 즐기기",
+    "app-description": "iPhone과 iPad에서도 물류센터 분류 게임을 플레이할 수 있어요.\n언제 어디서나 손끝으로 분류 실력을 겨뤄 보세요.",
+    "app-store-button": "App Store에서 다운로드"
   },
   "Game": {
     "gameOver": "해고!! 되었습니다",

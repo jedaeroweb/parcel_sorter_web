@@ -23,7 +23,10 @@
     "plan": "Planeje com antecedência.",
     "rush": "Não se apresse.",
     "group": "Mantenha pacotes parecidos juntos.",
-    "avoidDroppingItems": "Tente não deixar nenhum item cair."
+    "avoidDroppingItems": "Tente não deixar nenhum item cair.",
+    "app-heading": "Jogue no celular",
+    "app-description": "O jogo de triagem também está disponível para iPhone e iPad.\nLeve o desafio do centro logístico com você, a qualquer hora e lugar.",
+    "app-store-button": "Baixar na App Store"
   },
   "Game": {
     "gameOver": "Você foi demitido!!",
