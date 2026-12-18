@@ -1,14 +1,19 @@
 {
   "Home": {
     "title": "Package Sorting Puzzle",
-    "description": "In this free web game, players sort packages pouring onto a conveyor belt before time runs out.",
+    "metaTitle": "Package Sorting Puzzle - Free Warehouse Browser Game",
+    "description": "Sort packages pouring down a conveyor belt by number before time runs out. A free warehouse game you can play in your browser, with no install.",
+    "about-heading": "What kind of game is it?",
+    "about": "Grab packages as they ride in on the belt and drop them into the RT (roll container) with the same number. Broken and missorted packages go into their own RTs. Let the packages pile up until the belt jams and you are fired; last until the end of your shift and you move on to the next line.",
+    "lines-heading": "Five lines to clear",
+    "lines": "The first line asks you to sort just 4 numbers for 2 minutes. Each line adds more numbers and sends packages more often, until line 5 has you handling 12 numbers for 3 minutes 20 seconds.",
     "play": "Start Game",
     "introduction": "Introduction",
     "rankings": "Rankings",
     "rotateToPlay": "Rotate your device to landscape mode to play"
   },
   "Introduction": {
-    "title": "Introduction | Logistics Center Sorting Simulator",
+    "title": "How to Play",
     "heading": "Introduction",
     "introduction": "Introduction",
     "what-is-this": "What is this game?",

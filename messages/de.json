@@ -1,14 +1,19 @@
 {
   "Home": {
     "title": "Paket-Sortierpuzzle",
-    "description": "Dies ist ein Webspiel, bei dem du Pakete auf einem Förderband innerhalb einer begrenzten Zeit sortieren musst.\nErlebe die Anspannung der Arbeit in einem Logistikzentrum und der Paketsortierung.",
+    "metaTitle": "Paket-Sortierpuzzle - Kostenloses Browserspiel",
+    "description": "Sortiere Pakete vom Förderband nach Nummern, bevor die Zeit abläuft. Kostenloses Logistik-Spiel direkt im Browser, ganz ohne Installation.",
+    "about-heading": "Worum geht es?",
+    "about": "Schnapp dir die Pakete vom Förderband und lege sie in den RT (Rollcontainer) mit derselben Nummer. Beschädigte und falsch sortierte Pakete gehören in eigene RTs. Stauen sich die Pakete, bis das Band blockiert, wirst du gefeuert. Hältst du bis Feierabend durch, geht es zur nächsten Linie.",
+    "lines-heading": "Fünf Linien",
+    "lines": "Auf der ersten Linie sortierst du 2 Minuten lang nur 4 Nummern. Danach kommen immer mehr Nummern dazu und die Pakete folgen dichter aufeinander, bis du auf Linie 5 ganze 12 Nummern in 3 Minuten und 20 Sekunden bewältigst.",
     "play": "Spiel starten",
     "introduction": "Einführung",
     "rankings": "Bestenliste",
     "rotateToPlay": "Drehe dein Gerät ins Querformat, um zu spielen"
   },
   "Introduction": {
-    "title": "Einführung | Sortierspiel im Logistikzentrum",
+    "title": "Spielanleitung",
     "heading": "Einführung",
     "introduction": "Einführung",
     "what-is-this": "Was ist dieses Spiel?",

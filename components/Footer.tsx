@@ -95,9 +95,10 @@ const langs = [
 </span>
         </button>
 
-        {open && (
+        {/* 검색엔진이 다른 언어 링크를 찾을 수 있도록 닫혀 있어도 렌더링한다 */}
           <div
-            className="
+            className={`
+              ${open ? "" : "hidden"}
               absolute
               bottom-12
               left-0
@@ -110,7 +111,7 @@ const langs = [
               shadow-xl
               overflow-hidden
               z-50
-            "
+            `}
           >
             {langs.map((lang) => (
               <Link
@@ -139,7 +140,6 @@ const langs = [
               </Link>
             ))}
           </div>
-        )}
 
       </div>
 

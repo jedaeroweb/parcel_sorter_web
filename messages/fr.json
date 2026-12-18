@@ -1,14 +1,19 @@
 {
   "Home": {
     "title": "Puzzle de tri des colis",
-    "description": "Il s'agit d'un jeu web où vous devez trier des colis sur un tapis roulant dans un temps limité.\nDécouvrez la tension du travail temporaire dans un centre logistique et du tri des colis.",
+    "metaTitle": "Puzzle de tri des colis - Jeu gratuit en ligne",
+    "description": "Triez par numéro les colis qui défilent sur le tapis roulant avant la fin du temps imparti. Jeu gratuit dans votre navigateur, sans installation.",
+    "about-heading": "Quel est le principe du jeu ?",
+    "about": "Attrapez les colis qui arrivent sur le tapis et déposez-les dans le RT (conteneur à roulettes) portant le même numéro. Les colis cassés ou mal triés vont dans des RT dédiés. Si les colis s'accumulent et bloquent le tapis, vous êtes renvoyé ; si vous tenez jusqu'à la fin du service, vous passez à la ligne suivante.",
+    "lines-heading": "Cinq lignes à terminer",
+    "lines": "Sur la première ligne, vous ne triez que 4 numéros pendant 2 minutes. Ensuite, les numéros se multiplient et les colis arrivent plus souvent : sur la ligne 5, vous gérez 12 numéros pendant 3 minutes 20.",
     "play": "Commencer le jeu",
     "introduction": "Introduction",
     "rankings": "Classement",
     "rotateToPlay": "Tournez votre appareil en mode paysage pour jouer"
   },
   "Introduction": {
-    "title": "Introduction | Jeu de tri dans un centre logistique",
+    "title": "Comment jouer",
     "heading": "Introduction",
     "introduction": "Introduction",
     "what-is-this": "Qu'est-ce que ce jeu ?",

@@ -1,14 +1,19 @@
 {
   "Home": {
     "title": "Rompecabezas de Clasificación de Paquetes",
-    "description": "Un juego web gratuito en el que debes clasificar los paquetes que llegan por la cinta transportadora antes de que se acabe el tiempo.",
+    "metaTitle": "Rompecabezas de Clasificación de Paquetes - Juego gratis",
+    "description": "Clasifica por número los paquetes que llegan por la cinta transportadora antes de que se acabe el tiempo. Juego gratis en el navegador, sin instalar nada.",
+    "about-heading": "¿En qué consiste el juego?",
+    "about": "Agarra los paquetes que llegan por la cinta y colócalos en el RT (contenedor con ruedas) con el mismo número. Los paquetes dañados o mal clasificados van a sus propios RT. Si los paquetes se acumulan y bloquean la cinta, te despiden; si aguantas hasta el final del turno, pasas a la siguiente línea.",
+    "lines-heading": "Cinco líneas por superar",
+    "lines": "En la primera línea solo clasificas 4 números durante 2 minutos. Después hay cada vez más números y los paquetes llegan más seguido, hasta que en la línea 5 manejas 12 números durante 3 minutos y 20 segundos.",
     "play": "Comenzar partida",
     "introduction": "Introducción",
     "rankings": "Clasificación",
     "rotateToPlay": "Gira el dispositivo horizontalmente para jugar"
   },
   "Introduction": {
-    "title": "Introducción | Simulador de clasificación en un centro logístico",
+    "title": "Cómo jugar",
     "heading": "Introducción",
     "introduction": "Introducción",
     "what-is-this": "¿Qué es este juego?",

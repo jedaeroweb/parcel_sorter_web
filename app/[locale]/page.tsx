@@ -1,9 +1,8 @@
 import Game from "@/components/Game";
 import AdBanner from "@/components/AdBanner";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SITE_URL, localePath, pageMetadata } from "@/src/seo";
+import { SITE_URL, localePath, ogImage, pageMetadata } from "@/src/seo";
 
 import type { Metadata } from "next";
 
@@ -17,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return pageMetadata({
     locale,
-    fullTitle: t("title"),
+    title: t("metaTitle"),
+    fullTitle: t("metaTitle"),
     description: t("description"),
     siteName: t("title"),
   });
@@ -36,8 +36,8 @@ export default async function Home({ params }: Props) {
     name: t("title"),
     description: t("description"),
     url: `${SITE_URL}${localePath(locale)}`,
+    image: `${SITE_URL}${ogImage(locale).url}`,
     inLanguage: locale,
-    availableLanguage: routing.locales,
     genre: ["Puzzle", "Casual", "Simulation"],
     gamePlatform: "Web browser",
     applicationCategory: "GameApplication",
@@ -67,10 +67,25 @@ export default async function Home({ params }: Props) {
       <Game />
 
       <section className="mt-8 max-w-3xl text-stone-600 dark:text-zinc-300">
+        {/* 게임 시작 화면은 세로 모드에서 제목을 숨기므로 h1 은 항상 여기서 렌더링한다 */}
+        <h1 className="mb-3 text-2xl font-bold text-stone-800 dark:text-white">
+          {t("title")}
+        </h1>
         <p className="leading-7">{t("description")}</p>
+
+        <h2 className="mb-2 mt-6 text-lg font-semibold text-stone-800 dark:text-white">
+          {t("about-heading")}
+        </h2>
+        <p className="leading-7">{t("about")}</p>
+
+        <h2 className="mb-2 mt-6 text-lg font-semibold text-stone-800 dark:text-white">
+          {t("lines-heading")}
+        </h2>
+        <p className="leading-7">{t("lines")}</p>
+
         <Link
           href="/introduction"
-          className="mt-2 inline-block font-medium text-amber-700 hover:underline dark:text-yellow-400"
+          className="mt-4 inline-block font-medium text-amber-700 hover:underline dark:text-yellow-400"
         >
           {t("introduction")} →
         </Link>

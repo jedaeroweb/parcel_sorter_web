@@ -16,7 +16,7 @@ const routes: {
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  // "/" 는 locale 로 리다이렉트되므로 넣지 않는다 (x-default 로 대체)
+  // "/" 는 locale 로 리다이렉트되므로 넣지 않는다 (x-default 로만 표시)
   return routing.locales.flatMap((locale) =>
     routes.map((route) => ({
       url: `${SITE_URL}${localePath(locale, route.path)}`,

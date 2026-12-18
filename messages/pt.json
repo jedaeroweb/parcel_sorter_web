@@ -1,14 +1,19 @@
 {
   "Home": {
     "title": "Quebra-cabeça de Triagem de Pacotes",
-    "description": "Neste jogo web gratuito, você separa os pacotes que chegam pela esteira antes que o tempo acabe.",
+    "metaTitle": "Quebra-cabeça de Triagem de Pacotes - Jogo grátis",
+    "description": "Separe por número os pacotes que chegam pela esteira antes que o tempo acabe. Jogo grátis no navegador, sem instalar nada.",
+    "about-heading": "Como é o jogo?",
+    "about": "Pegue os pacotes que chegam pela esteira e coloque-os no RT (contêiner com rodas) de mesmo número. Pacotes quebrados ou mal separados vão para RTs próprios. Se os pacotes se acumularem e travarem a esteira, você é demitido; se aguentar até o fim do turno, passa para a próxima linha.",
+    "lines-heading": "Cinco linhas para vencer",
+    "lines": "Na primeira linha, você separa apenas 4 números durante 2 minutos. Depois surgem mais números e os pacotes chegam com mais frequência, até que na linha 5 você lida com 12 números durante 3 minutos e 20 segundos.",
     "play": "Começar",
     "introduction": "Introdução",
     "rankings": "Ranking",
     "rotateToPlay": "Gire o dispositivo para o modo paisagem para jogar"
   },
   "Introduction": {
-    "title": "Introdução | Simulador de Triagem em Centro de Distribuição",
+    "title": "Como jogar",
     "heading": "Introdução",
     "introduction": "Introdução",
     "what-is-this": "Que jogo é este?",
