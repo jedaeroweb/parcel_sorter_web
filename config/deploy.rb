@@ -91,6 +91,25 @@ namespace :deploy do
 
   end
 
+  desc "Submit changed URLs to IndexNow (Bing, Naver)"
+  task :submit_indexnow do
+
+    next unless fetch(:stage).to_s == "production"
+
+    on primary(:app) do
+
+      within current_path do
+
+        # 제출 기록은 배포 간에 유지되도록 shared 에 둔다
+        execute :node, "scripts/indexnow.mjs", shared_path.join("indexnow.json")
+
+      end
+
+    end
+
+  end
+
 end
 
 after "deploy:publishing", "deploy:restart"
+after "deploy:restart", "deploy:submit_indexnow"
